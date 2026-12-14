@@ -1,28 +1,65 @@
 # 家物小记 · Housely
 
-家物小记微信小程序的双语介绍站。默认简体中文，英文版位于 `/en/`。功能指南、产品动态和隐私说明都有对应语言路由。
+[简体中文](#简体中文) · [English](#english)
 
-## 本地运行
+## 简体中文
 
-需要 Node.js 20 或更新版本，无需安装依赖。
+家物小记是一个帮助你记录和查找家中物品的微信小程序。这个仓库包含它的产品介绍站，提供功能指南、产品动态和隐私说明。简体中文版位于 `/`，英文版位于 `/en/`。
+
+### 本地运行
+
+在项目根目录使用 Node.js 20 或更新版本运行以下命令。项目无需安装 npm 依赖。
 
 ```sh
 npm run dev
 ```
 
-默认打开 `http://127.0.0.1:4174/`。可用 `npm run dev -- --port 4176` 指定端口。修改文案或资源后重新运行 `npm run build`，再刷新页面。
+访问 `http://127.0.0.1:4174/`。可用 `npm run dev -- --port 4176` 指定端口。修改文案或素材后，重新运行 `npm run build` 并刷新页面。
+
+### 构建与预览
 
 ```sh
 npm run build
 npm run preview
 ```
 
-`dist/` 包含完整静态站点。构建会检查两个语言版本的页面和直接资源引用。本地服务器为缺失页面返回对应语言的 404。
+构建会生成完整的静态站点到 `dist/`，并检查两个语言版本页面中直接引用的本地资源。预览服务器会为缺失页面返回对应语言的 404 页面。
 
-## 内容与素材
+### 内容与素材
 
-- `content/copy.tsv` 的三列分别是模板原文、中文与英文。CTA、体验气泡和语言开关在 `site/assets/housely/product.js`。
-- `site/assets/housely/` 包含小程序工程中的品牌插画、头像和线性图标。小程序体验码使用随任务提供的原始 JPG。
-- `site/` 保存参考模板的复刻版本。运行 `npm run reference` 可在 `http://127.0.0.1:4175/` 单独对照。构建在输出目录中替换产品内容，沿用模板的布局、响应式样式和动效。
+- `content/copy.tsv` 的三列依次为模板原文、简体中文和英文。
+- `site/assets/housely/` 保存产品插画、头像、图标和小程序体验码。`product.js` 管理行动按钮、体验气泡和语言切换。
+- `site/` 保存参考模板和站点素材。构建时将产品内容写入输出目录，沿用模板布局、响应式样式和动效。运行 `npm run reference` 后，可在 `http://127.0.0.1:4175/` 查看参考模板。
 
-参考来源：[Margin Journal 的 Framer Remix 模板](https://margin-journal.framer.website/)
+版式和动效源自 [Margin Journal 的 Framer Remix 模板](https://margin-journal.framer.website/)。
+
+## English
+
+Housely is a WeChat Mini Program for keeping track of things at home and finding them later. This repository contains its product website, including the guide, product notes, and privacy notice. The Simplified Chinese site is at `/`, and the English site is at `/en/`.
+
+### Run locally
+
+From the project root, run the following command with Node.js 20 or later. No npm dependencies are required.
+
+```sh
+npm run dev
+```
+
+Open `http://127.0.0.1:4174/`. To use a different port, run `npm run dev -- --port 4176`. After changing copy or assets, run `npm run build` again and refresh the page.
+
+### Build and preview
+
+```sh
+npm run build
+npm run preview
+```
+
+The build writes the complete static site to `dist/` and checks local assets referenced directly by pages in both languages. The preview server returns a localized 404 page for missing pages.
+
+### Content and assets
+
+- `content/copy.tsv` contains the original template copy, Simplified Chinese copy, and English copy, in that order.
+- `site/assets/housely/` contains product illustrations, avatars, icons, and the Mini Program QR code. `product.js` controls the action buttons, Mini Program popovers, and language switching.
+- `site/` contains the reference template and site assets. The build writes the product content to the output directory while retaining the template's layout, responsive styles, and animations. Run `npm run reference` and open `http://127.0.0.1:4175/` to view the reference template.
+
+The layout and animations are based on the [Margin Journal Framer Remix template](https://margin-journal.framer.website/).
