@@ -6,6 +6,13 @@
   --housely-font: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
+:is([data-framer-name="Logo Mark"], [data-framer-name="Floating Tile Feather"], [data-framer-name="Icon Box Feather"]) {
+  background: #fff url("./mini-program-logo.png") center / contain no-repeat !important;
+}
+:is([data-framer-name="Logo Mark"], [data-framer-name="Floating Tile Feather"], [data-framer-name="Icon Box Feather"]) > svg {
+  visibility: hidden;
+}
+
 #__framer-badge-container,
 a[href="https://framer.link/X1p5Vlj"],
 [data-framer-name="Form Newsletter"],
@@ -16,7 +23,8 @@ a[href="https://framer.link/X1p5Vlj"],
 }
 
 [data-framer-name="Footer"] [data-framer-name="Column Follow"],
-[data-framer-name="Footer"] div:has(> a[href="https://instagram.com"]) {
+[data-framer-name="Footer"] div:has(> a[href="https://instagram.com"]),
+footer[data-framer-name="Footer"] > [data-framer-name="Content"] > svg.framer-1gys0fs {
   display: none !important;
 }
 
@@ -89,6 +97,25 @@ html:lang(en) [data-framer-name="Logo Row"] > :nth-child(6)::before { content: "
   background: url("./share.svg") center / contain no-repeat;
 }
 [data-framer-name="Card Feature Sync"] [data-framer-name="Icon Box File Pdf"] svg > * { visibility: hidden; }
+/* Retain the device frame, status bar, and animation dimensions around the mini program previews. */
+.framer-XBttl > [data-framer-name="Screen"] {
+  background: #f1f4f6 !important;
+}
+.framer-XBttl > [data-framer-name="Screen"] > :not([data-framer-name="Status Bar"]),
+[data-framer-name="Section AI Reflections"] [data-framer-name="Chat Mockup"] > * {
+  visibility: hidden;
+}
+.framer-XBttl > [data-framer-name="Screen"] > [data-framer-name="Status Bar"] { z-index: 2; }
+[data-framer-name="Section AI Reflections"] [data-framer-name="Chat Mockup"] {
+  background: #f1f4f6 !important;
+  overflow: hidden;
+}
+#how > [data-framer-name="Content"] > :is([data-framer-name="Scroll Track"], [data-framer-name="How Body"]) {
+  display: none !important;
+}
+@media (min-width: 810px) {
+  html:lang(zh) #how h2 > span { display: inline-block; }
+}
 html:lang(zh) [data-framer-name="Hero Text"] h1.framer-text {
   --framer-letter-spacing: -.035em;
   --framer-line-height: 1.12em;

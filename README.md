@@ -29,6 +29,7 @@ npm run preview
 
 - `content/copy.tsv` 的三列依次为模板原文、简体中文和英文。
 - `site/assets/housely/` 保存产品插画、头像、图标和小程序体验码。`product.js` 管理行动按钮、体验气泡和语言切换。
+- `mini-preview.js` 和 `mini-preview.css` 根据微信开发者工具中的首页、添加页和分类弹层，以及详情页源码绘制手机预览。预览中的文档是示例资料，界面文字沿用小程序原版中文。
 - `site/` 保存参考模板和站点素材。构建时将产品内容写入输出目录，沿用模板布局、响应式样式和动效。运行 `npm run reference` 后，可在 `http://127.0.0.1:4175/` 查看参考模板。
 
 版式和动效源自 [Margin Journal 的 Framer Remix 模板](https://margin-journal.framer.website/)。
@@ -60,6 +61,7 @@ The build writes the complete static site to `dist/` and checks local assets ref
 
 - `content/copy.tsv` contains the original template copy, Simplified Chinese copy, and English copy, in that order.
 - `site/assets/housely/` contains product illustrations, avatars, icons, and the Mini Program QR code. `product.js` controls the action buttons, Mini Program popovers, and language switching.
+- `mini-preview.js` and `mini-preview.css` follow the home, editor, and category screens checked in WeChat DevTools and the record detail page source. The previews use sample records and retain the Mini Program’s original Chinese UI labels.
 - `site/` contains the reference template and site assets. The build writes the product content to the output directory while retaining the template's layout, responsive styles, and animations. Run `npm run reference` and open `http://127.0.0.1:4175/` to view the reference template.
 
 The layout and animations are based on the [Margin Journal Framer Remix template](https://margin-journal.framer.website/).

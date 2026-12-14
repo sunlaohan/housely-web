@@ -3,6 +3,11 @@ import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 const textFile = new URL("../content/copy.tsv", import.meta.url);
 const assetFolder = "assets/framer/sites/";
 const experience = "/#experience";
+// Remove the template's Lenis component from both the initial HTML and the shared layout.
+const smoothScrollMarkup =
+  /<div class="framer-jo5osm-container" data-framer-name="Smooth Scroll"[^>]*><!--\$--><style>[\s\S]*?<\/style><!--\/\$--><\/div>/;
+const smoothScrollRenderer =
+  /\/\*#__PURE__\*\/ u\(F,\{children:\/\*#__PURE__\*\/ u\(N,\{className:\x60framer-jo5osm-container\x60,[\s\S]*?\}\)\}\)\}\),/;
 const photoAssets = new Map([
   ["MmGrf8ysKLgt7WYL0OdoM7ZbOQ", "boy-1.png"],
   ["pkFEEQHllrUVNDsf95Ehjf3eoE", "girl-1.png"],
@@ -28,6 +33,7 @@ function productImagesAndLinks(markup, locale) {
   const prefix = locale === "en" ? "/en" : "";
   return markup
     .replaceAll("https://apps.apple.com", experience)
+    .replaceAll('href="https://play.google.com" target="_blank"', 'href="https://play.google.com"')
     .replaceAll("https://play.google.com", prefix + "/#how")
     .replaceAll("mailto:hello@margin.app", experience)
     .replace(/\/assets\/framer\/images\/X8ZAK76x8RazsGN6ZhFMMv3WG0\.png/g,
@@ -57,6 +63,7 @@ function localizeHtml(html, copy, locale) {
     [from.replaceAll("&", "&amp;").replaceAll('"', "&quot;"), escapeHtml(to)],
   ]));
 
+  html = html.replace(smoothScrollMarkup, "");
   html = html.replace(/>([^<>]+)</g, (original, content) => {
     const text = content.trim();
     return lookup.has(text) ? ">" + content.replace(text, lookup.get(text)) + "<" : original;
@@ -74,10 +81,19 @@ function localizeHtml(html, copy, locale) {
   html = productImagesAndLinks(html, locale).replace('lang="en"', `lang="${english ? "en" : "zh-CN"}"`);
   html = html.replace(
     '<script defer src="/assets/newsletter.js"></script>',
-    '<link rel="stylesheet" href="/assets/housely/product.css">\n\t<script defer src="/assets/housely/product.js"></script>',
+    [
+      '<link rel="stylesheet" href="/assets/housely/product.css">',
+      '<link rel="preload" href="/assets/housely/mini-preview.css" as="style">',
+      '<script defer src="/assets/housely/product.js"></script>',
+      '<script type="module" src="/assets/housely/mini-preview.js"></script>',
+    ].join("\n\t"),
   );
   html = html.replace(/<link[^>]*rel="(?:icon|apple-touch-icon)"[^>]*>/g, "");
-  html = html.replace("</head>", '<link rel="icon" href="/assets/housely/description.svg" type="image/svg+xml">\n</head>');
+  html = html.replace("</head>", [
+    '<link rel="icon" href="/assets/housely/mini-program-logo.png" type="image/png" sizes="144x144">',
+    '<link rel="apple-touch-icon" href="/assets/housely/mini-program-logo.png">',
+    "</head>",
+  ].join("\n"));
   if (english) {
     html = html.replace('<base href="/">', '<base href="/en/">');
     html = html.replaceAll("/" + assetFolder, "/assets/en/framer/sites/");
@@ -97,7 +113,13 @@ function localizeModule(code, copy, locale, filename) {
     code = code.replaceAll(`suffix:\`${counter.oldSuffix}\`,value:${counter.oldNumber},`,
       `suffix:\`${counter[locale]}\`,value:${counter.number},`);
   }
-  code = productImagesAndLinks(code, locale);
+  code = productImagesAndLinks(code, locale).replace(
+    'nodeId:`UQw0Inpdt`,openInNewTab:!0',
+    'nodeId:`UQw0Inpdt`,openInNewTab:!(typeof x==="string"&&x.startsWith("/")&&x.endsWith("#how"))',
+  );
+  if (filename.startsWith("toplevel-deps.")) {
+    code = code.replace(smoothScrollRenderer, "");
+  }
   if (filename.startsWith("script_main.")) {
     if (locale === "en") {
       code = code.replace(/path:`(\/(?:pricing|changelog|privacy|404)?)`/g,
