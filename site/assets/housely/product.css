@@ -1,0 +1,209 @@
+:root {
+  --housely-blue: #3c54f5;
+  --housely-ink: #0b0b0c;
+  --housely-muted: #626268;
+  --housely-line: #e9e9ee;
+  --housely-font: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+#__framer-badge-container,
+a[href="https://framer.link/X1p5Vlj"],
+[data-framer-name="Form Newsletter"],
+[data-framer-name="Section Testimonials"] [data-framer-name="Stars"],
+[data-framer-name="Section Testimonials"] [data-framer-name="Row Star"],
+[data-framer-name="Section Hero"] [data-framer-name="Rating"] [data-framer-name="Stars"] {
+  display: none !important;
+}
+
+[data-framer-name="Footer"] [data-framer-name="Column Follow"],
+[data-framer-name="Footer"] div:has(> a[href="https://instagram.com"]) {
+  display: none !important;
+}
+
+[data-framer-name="Logo Row"] > div {
+  display: inline-flex !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0;
+  max-width: none;
+  align-items: center;
+  justify-content: center;
+  background: none !important;
+  mask: none !important;
+  filter: none !important;
+  font: 650 clamp(.82rem, 1.9vw, 1.5rem)/1.3 var(--housely-font);
+  color: #626268;
+  white-space: nowrap;
+}
+[data-framer-name="Logo Row"] { flex-wrap: wrap; column-gap: clamp(1rem, 4vw, 3.75rem) !important; row-gap: .75rem !important; }
+[data-framer-name="Logo Row"] > :nth-child(1)::before { content: "家电说明书"; }
+[data-framer-name="Logo Row"] > :nth-child(2)::before { content: "缴费票据"; }
+[data-framer-name="Logo Row"] > :nth-child(3)::before { content: "家庭户号"; }
+[data-framer-name="Logo Row"] > :nth-child(4)::before { content: "保修凭证"; }
+[data-framer-name="Logo Row"] > :nth-child(5)::before { content: "维修名片"; }
+[data-framer-name="Logo Row"] > :nth-child(6)::before { content: "宠物档案"; }
+html:lang(en) [data-framer-name="Logo Row"] > :nth-child(1)::before { content: "Manuals"; }
+html:lang(en) [data-framer-name="Logo Row"] > :nth-child(2)::before { content: "Receipts"; }
+html:lang(en) [data-framer-name="Logo Row"] > :nth-child(3)::before { content: "Utility accounts"; }
+html:lang(en) [data-framer-name="Logo Row"] > :nth-child(4)::before { content: "Warranties"; }
+html:lang(en) [data-framer-name="Logo Row"] > :nth-child(5)::before { content: "Contact cards"; }
+html:lang(en) [data-framer-name="Logo Row"] > :nth-child(6)::before { content: "Pet records"; }
+
+[data-framer-name="Section Founders Note"] [data-framer-name="Avatars"] {
+  background: url("./brand-illustration.png") center 92% / contain no-repeat;
+  flex: none !important;
+  width: 126px !important;
+  height: 80px !important;
+}
+[data-framer-name="Section Founders Note"] [data-framer-name="Avatars"] > div { display: none !important; }
+[data-framer-name="Section Hero"] a:is([href*="#experience"], [href*="#how"]) svg,
+[data-framer-name="Section Download"] a:is([href*="#experience"], [href*="#how"]) svg {
+  width: 23px !important;
+  height: 23px !important;
+  background: url("./scan.svg") center / contain no-repeat;
+  filter: brightness(0) invert(1);
+}
+[data-framer-name="Section Hero"] a[href*="#how"] svg,
+[data-framer-name="Section Download"] a[href*="#how"] svg {
+  background-image: url("./description.svg");
+}
+[data-framer-name="Section Hero"] a:is([href*="#experience"], [href*="#how"]) svg > *,
+[data-framer-name="Section Download"] a:is([href*="#experience"], [href*="#how"]) svg > * {
+  visibility: hidden;
+}
+[data-framer-name="Floating Tile Microphone"] svg,
+[data-framer-name="Card Feature Voice"] [data-framer-name="Icon Box Play"] svg {
+  background: url("./photograph.svg") center / contain no-repeat;
+}
+[data-framer-name="Floating Tile Microphone"] svg > *,
+[data-framer-name="Card Feature Voice"] [data-framer-name="Icon Box Play"] svg > * {
+  visibility: hidden;
+}
+[data-framer-name="Screen Today"] [data-framer-name="Mood Row"] {
+  min-height: 16px;
+  min-width: 16px;
+  background: url("./search.svg") left center / 14px 14px no-repeat;
+}
+[data-framer-name="Screen Today"] [data-framer-name="Mood Row"] > * { display: none; }
+[data-framer-name="Card Feature Sync"] [data-framer-name="Icon Box File Pdf"] svg {
+  background: url("./share.svg") center / contain no-repeat;
+}
+[data-framer-name="Card Feature Sync"] [data-framer-name="Icon Box File Pdf"] svg > * { visibility: hidden; }
+html:lang(zh) [data-framer-name="Hero Text"] h1.framer-text {
+  --framer-letter-spacing: -.035em;
+  --framer-line-height: 1.12em;
+}
+[data-framer-name="Hero Text"] h1.framer-text > span {
+  display: block;
+}
+#housely-language {
+  position: fixed;
+  z-index: 35;
+  top: 20px;
+  right: max(244px, calc((100vw - 1200px) / 2 + 224px));
+  display: inline-grid;
+  min-width: 48px;
+  min-height: 32px;
+  place-items: center;
+  border: 1px solid var(--housely-line);
+  border-radius: 999px;
+  color: var(--housely-ink);
+  background: #fff;
+  font: 650 12px/1 var(--housely-font);
+  text-decoration: none;
+}
+#housely-language:hover,
+#housely-language:focus-visible { border-color: var(--housely-blue); color: var(--housely-blue); }
+#housely-experience-trigger {
+  position: fixed;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  padding: 9px 14px 9px 10px;
+  border: 1px solid var(--housely-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--housely-ink);
+  box-shadow: 0 6px 22px #15182b20;
+  cursor: pointer;
+  font: 650 13px/1.2 var(--housely-font);
+}
+.housely-scan-icon {
+  width: 29px;
+  height: 29px;
+  padding: 6px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: #e9edff;
+}
+#housely-experience-trigger:hover,
+#housely-experience-trigger:focus-visible { color: var(--housely-blue); border-color: var(--housely-blue); }
+#housely-experience {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto max(24px, env(safe-area-inset-right)) max(82px, calc(env(safe-area-inset-bottom) + 58px)) auto;
+  width: min(316px, calc(100vw - 48px));
+  max-height: calc(100dvh - 106px);
+  margin: 0;
+  padding: 23px;
+  overflow: auto;
+  border: 1px solid var(--housely-line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 16px 56px #15182b2b;
+  color: var(--housely-ink);
+  font-family: var(--housely-font);
+  text-align: center;
+}
+#housely-experience:not(:popover-open) { display: none; }
+#housely-experience:popover-open { animation: housely-popover-in .18s ease-out both; }
+@keyframes housely-popover-in {
+  from { opacity: 0; transform: translateY(6px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+.housely-popover-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--housely-muted);
+  background: #f4f4f5;
+  cursor: pointer;
+  font: 400 21px/1 var(--housely-font);
+}
+#housely-experience-title { margin: 2px 22px 4px; font: 650 19px/1.3 var(--housely-font); }
+#housely-experience-hint { margin: 0; color: var(--housely-muted); font: 400 12px/1.6 var(--housely-font); }
+.housely-experience-code { display: block; width: min(100%, 188px); height: auto; margin: 13px auto 12px; }
+.housely-experience-save {
+  display: inline-block;
+  color: var(--housely-blue);
+  font: 650 12px/1.3 var(--housely-font);
+  text-underline-offset: 3px;
+}
+a:focus-visible, button:focus-visible { outline-offset: 3px; }
+@media (min-width: 810px) and (max-width: 1100px) {
+  #housely-language { inset: auto auto 24px 24px; }
+}
+@media (max-width: 809.98px) {
+  #housely-language { top: 15px; right: 74px; }
+  [data-framer-name="Section Founders Note"] [data-framer-name="Avatars"] { width: 84px !important; height: 57px !important; }
+  #housely-experience-trigger { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
+  #housely-experience {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(72px, calc(env(safe-area-inset-bottom) + 56px));
+    width: min(316px, calc(100vw - 32px));
+  }
+}
+@media (max-width: 359px) {
+  #housely-language { right: 66px; min-width: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #housely-experience:popover-open { animation: none; }
+}
