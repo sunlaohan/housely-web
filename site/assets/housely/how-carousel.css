@@ -38,7 +38,7 @@
   background: #fff;
   box-shadow: 0 10px 23px #1d254010, 0 1px 2px #1d25400d;
 }
-.how-card:focus-visible, .how-dot:focus-visible, .how-toggle:focus-visible {
+.how-card:focus-visible, .how-dot:focus-visible {
   outline: 2px solid var(--housely-blue, #3c54f5);
   outline-offset: 2px;
 }
@@ -176,17 +176,18 @@
   gap: .375rem;
   padding-inline: clamp(1.1rem, 2vw, 1.55rem);
 }
-.how-dot, .how-toggle {
+.how-dot {
   display: grid;
   place-items: center;
+  width: 20px;
   height: 30px;
   padding: 0;
   border: 0;
   border-radius: 99px;
   background: transparent;
   cursor: pointer;
+  transition: width .25s ease;
 }
-.how-dot { width: 20px; transition: width .25s ease; }
 .how-dot[aria-current="step"] { width: 42px; }
 .how-dot::before {
   content: "";
@@ -197,28 +198,6 @@
 }
 .how-dot:hover::before { background-color: #8f97d2; }
 .how-dot[aria-current="step"]::before { background-color: var(--housely-blue, #3c54f5); }
-.how-toggle {
-  width: 30px;
-  margin-left: .25rem;
-  border: 1px solid #1b212924;
-  color: #343742;
-}
-.how-toggle:hover { background-color: #fff; }
-.how-toggle::before {
-  content: "";
-  width: 7px;
-  height: 9px;
-  border-inline: 2px solid currentColor;
-}
-.how-toggle[data-paused="true"]::before {
-  width: 0;
-  height: 0;
-  margin-left: 2px;
-  border: 5px solid transparent;
-  border-right: 0;
-  border-left: 7px solid currentColor;
-}
-
 @media (max-width: 809.98px) {
   .how-carousel { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; row-gap: .75rem; }
   .how-cards { grid-row: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; gap: .45rem; }

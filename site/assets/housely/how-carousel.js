@@ -33,13 +33,9 @@ export function mountHowCarousel(host, createPreview, english) {
   const strings = english ? {
     group: "How it works",
     indicators: "Choose a step",
-    pause: "Pause automatic rotation",
-    play: "Start automatic rotation",
   } : {
     group: "如何使用",
     indicators: "选择步骤",
-    pause: "暂停自动轮播",
-    play: "开始自动轮播",
   };
 
   const carousel = document.createElement("div");
@@ -49,23 +45,19 @@ export function mountHowCarousel(host, createPreview, english) {
   carousel.innerHTML = `
     <div class="how-cards"></div>
     <p class="how-mobile-summary"></p>
-    <div class="how-indicators" role="group">
-      <button class="how-toggle" type="button"></button>
-    </div>
+    <div class="how-indicators" role="group"></div>
     <div class="how-visuals"></div>
   `;
 
   const cardsHost = carousel.querySelector(".how-cards");
   const visualsHost = carousel.querySelector(".how-visuals");
   const indicators = carousel.querySelector(".how-indicators");
-  const toggle = carousel.querySelector(".how-toggle");
   const summary = carousel.querySelector(".how-mobile-summary");
   indicators.setAttribute("aria-label", strings.indicators);
   const controls = new AbortController();
   const { signal } = controls;
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let selected = 0;
-  let paused = motion.matches;
   let visible = false;
   let timer;
 
@@ -105,7 +97,7 @@ export function mountHowCarousel(host, createPreview, english) {
     dot.setAttribute("aria-label", card.title);
     dot.setAttribute("aria-controls", id);
     dot.addEventListener("click", () => select(index), { signal });
-    toggle.before(dot);
+    indicators.append(dot);
 
     const visual = document.createElement("div");
     visual.id = id;
@@ -131,7 +123,7 @@ export function mountHowCarousel(host, createPreview, english) {
 
   function schedule() {
     window.clearTimeout(timer);
-    if (visible && !paused && !document.hidden) {
+    if (visible && !motion.matches && !document.hidden) {
       timer = window.setTimeout(() => select((selected + 1) % cards.length), interval);
     }
   }
@@ -149,28 +141,12 @@ export function mountHowCarousel(host, createPreview, english) {
     schedule();
   }
 
-  function updatePlayback() {
-    const label = paused ? strings.play : strings.pause;
-    toggle.dataset.paused = String(paused);
-    toggle.setAttribute("aria-label", label);
-    toggle.title = label;
-    schedule();
-  }
-
-  toggle.addEventListener("click", () => {
-    paused = !paused;
-    updatePlayback();
-  }, { signal });
-  motion.addEventListener("change", (event) => {
-    paused = event.matches;
-    updatePlayback();
-  }, { signal });
+  motion.addEventListener("change", schedule, { signal });
   document.addEventListener("visibilitychange", schedule, { signal });
 
   const shadow = host.attachShadow({ mode: "open" });
   shadow.append(stylesheet("mini-preview.css"), stylesheet("how-carousel.css"), document.createElement("slot"), carousel);
   select(0);
-  updatePlayback();
 
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting && entry.intersectionRatio >= .25;
